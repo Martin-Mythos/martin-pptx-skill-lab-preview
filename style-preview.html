@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADA Design Preview</title>
+  <style>
+    :root {
+      --policy-blue: #1A5798;
+      --sky-page: #85BAFA;
+      --pale-card: #B6D6FC;
+      --signal-red: #ED4126;
+      --clear-cyan: #51B7F9;
+      --body-slate: #384653;
+      --ink: #000000;
+      --white: #ffffff;
+      --line: rgba(26, 87, 152, 0.22);
+      --shadow: 0 22px 60px rgba(18, 59, 102, 0.16);
+      --radius: 18px;
+      font-family: "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, var(--sky-page), #d8ecff 72%);
+      color: var(--body-slate);
+    }
+
+    main {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 40px 0 56px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+      color: var(--policy-blue);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 24px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 30px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      max-width: 760px;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 46px;
+      line-height: 1.08;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      margin: 0;
+      max-width: 720px;
+      color: var(--body-slate);
+      font-size: 19px;
+      line-height: 1.65;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .chip {
+      border: 1px solid rgba(26, 87, 152, 0.26);
+      border-radius: 999px;
+      background: var(--white);
+      color: var(--policy-blue);
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip.red {
+      color: var(--signal-red);
+      border-color: rgba(237, 65, 38, 0.34);
+    }
+
+    .metric-stack {
+      display: grid;
+      gap: 14px;
+      height: 100%;
+    }
+
+    .metric {
+      background: var(--pale-card);
+      border: 1px solid rgba(26, 87, 152, 0.18);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .metric .label {
+      color: var(--policy-blue);
+      font-size: 13px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .metric .value {
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.18;
+    }
+
+    .section-title {
+      margin: 36px 0 16px;
+      color: var(--policy-blue);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      min-height: 176px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0 0 10px;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 21px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .card p,
+    .card li {
+      color: var(--body-slate);
+      font-size: 16px;
+      line-height: 1.55;
+    }
+
+    .card ul {
+      margin: 12px 0 0;
+      padding-left: 18px;
+    }
+
+    .matrix {
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.9);
+    }
+
+    .matrix-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.35fr 1fr;
+      min-height: 70px;
+      border-bottom: 1px solid rgba(26, 87, 152, 0.14);
+    }
+
+    .matrix-row:last-child {
+      border-bottom: 0;
+    }
+
+    .matrix-row.header {
+      min-height: 52px;
+      background: var(--policy-blue);
+      color: var(--white);
+      font-weight: 800;
+    }
+
+    .cell {
+      padding: 16px 18px;
+      border-right: 1px solid rgba(26, 87, 152, 0.14);
+      font-size: 15px;
+      line-height: 1.45;
+    }
+
+    .cell:last-child {
+      border-right: 0;
+    }
+
+    .cell strong {
+      color: var(--ink);
+    }
+
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .node {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-top: 6px solid var(--clear-cyan);
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 128px;
+    }
+
+    .node.warning {
+      border-top-color: var(--signal-red);
+    }
+
+    .node b {
+      display: block;
+      color: var(--ink);
+      font-size: 18px;
+      margin-bottom: 8px;
+    }
+
+    .node span {
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .swatch {
+      overflow: hidden;
+      border: 1px solid rgba(26, 87, 152, 0.22);
+      border-radius: 14px;
+      background: var(--white);
+    }
+
+    .color {
+      height: 70px;
+    }
+
+    .swatch p {
+      margin: 0;
+      padding: 10px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .sample-slide {
+      aspect-ratio: 16 / 9;
+      background: var(--sky-page);
+      border: 1px solid rgba(26, 87, 152, 0.22);
+      border-radius: 12px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .sample-slide h2 {
+      margin: 0 0 14px;
+      color: var(--ink);
+      font-family: Inter, Arial, sans-serif;
+      font-size: 30px;
+      line-height: 1.16;
+    }
+
+    .sample-slide p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.5;
+    }
+
+    .slide-card {
+      background: var(--pale-card);
+      border-radius: 16px;
+      padding: 20px;
+      border: 1px solid rgba(26, 87, 152, 0.2);
+    }
+
+    @media (max-width: 860px) {
+      main {
+        width: min(100% - 24px, 1180px);
+        padding-top: 24px;
+      }
+
+      .hero,
+      .grid-3,
+      .timeline,
+      .sample-slide {
+        grid-template-columns: 1fr;
+      }
+
+      .palette {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+
+      .matrix-row {
+        grid-template-columns: 1fr;
+      }
+
+      .cell {
+        border-right: 0;
+        border-bottom: 1px solid rgba(26, 87, 152, 0.14);
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="topbar">
+      <div>CADA SOVEREIGNTY CONTROL BRIEF</div>
+      <div>EXP-007 · Stage 1 Preview</div>
+    </div>
+
+    <section class="hero">
+      <div class="panel">
+        <h1>CADA 与欧洲数字主权：从口号到可验证控制</h1>
+        <p>这个视觉系统将政策主权议题转译成可审计的 cybersecurity controls。语气应克制、正式、证据导向，适合 Sean / leadership 快速判断立场和行动路径。</p>
+        <div class="chips">
+          <span class="chip">Control</span>
+          <span class="chip">Resilience</span>
+          <span class="chip">Portability</span>
+          <span class="chip red">Open Questions</span>
+        </div>
+      </div>
+      <div class="metric-stack">
+        <div class="metric">
+          <div class="label">FORMAT</div>
+          <div class="value">11-slide formal briefing system</div>
+        </div>
+        <div class="metric">
+          <div class="label">NARRATIVE</div>
+          <div class="value">Risk-based digital sovereignty</div>
+        </div>
+        <div class="metric">
+          <div class="label">QA PRINCIPLE</div>
+          <div class="value">Evidence labels before visual polish</div>
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Palette</h2>
+    <section class="palette">
+      <div class="swatch"><div class="color" style="background:#1A5798"></div><p><b>Policy Blue</b><br>#1A5798</p></div>
+      <div class="swatch"><div class="color" style="background:#85BAFA"></div><p><b>Sky Page</b><br>#85BAFA</p></div>
+      <div class="swatch"><div class="color" style="background:#B6D6FC"></div><p><b>Pale Card</b><br>#B6D6FC</p></div>
+      <div class="swatch"><div class="color" style="background:#ED4126"></div><p><b>Signal Red</b><br>#ED4126</p></div>
+      <div class="swatch"><div class="color" style="background:#51B7F9"></div><p><b>Clear Cyan</b><br>#51B7F9</p></div>
+      <div class="swatch"><div class="color" style="background:#384653"></div><p><b>Body Slate</b><br>#384653</p></div>
+      <div class="swatch"><div class="color" style="background:#FFFFFF"></div><p><b>Evidence White</b><br>#FFFFFF</p></div>
+    </section>
+
+    <h2 class="section-title">Slide Archetypes</h2>
+    <section class="grid-3">
+      <article class="card">
+        <h3>Policy Architecture</h3>
+        <p>Five-module structure for capacity, permitting, energy, procurement, and secure cloud.</p>
+      </article>
+      <article class="card">
+        <h3>Control Matrix</h3>
+        <p>Domain x evidence x criticality. Designed to replace sovereignty slogans with auditable criteria.</p>
+      </article>
+      <article class="card">
+        <h3>Watchlist</h3>
+        <p>Separate official facts, media claims, stakeholder advocacy, inference, and open questions.</p>
+      </article>
+    </section>
+
+    <h2 class="section-title">Control Matrix Sample</h2>
+    <section class="matrix">
+      <div class="matrix-row header">
+        <div class="cell">Control Domain</div>
+        <div class="cell">Evidence Required</div>
+        <div class="cell">Criticality Use</div>
+      </div>
+      <div class="matrix-row">
+        <div class="cell"><strong>Identity & Access</strong></div>
+        <div class="cell">Privileged access governance, support access logs, break-glass process</div>
+        <div class="cell">Public sector / critical infra</div>
+      </div>
+      <div class="matrix-row">
+        <div class="cell"><strong>Crypto & Data</strong></div>
+        <div class="cell">Key control, encryption boundary, residency evidence</div>
+        <div class="cell">Sensitive workloads</div>
+      </div>
+      <div class="matrix-row">
+        <div class="cell"><strong>Exit & Portability</strong></div>
+        <div class="cell">Switching plan, interoperability tests, migration rehearsal</div>
+        <div class="cell">All strategic workloads</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Policy Timeline Pattern</h2>
+    <section class="timeline">
+      <div class="node"><b>Consultation</b><span>Evidence gathering and stakeholder advocacy enter the policy frame.</span></div>
+      <div class="node"><b>Announced</b><span>CADA is tracked as a Commission legislative initiative.</span></div>
+      <div class="node warning"><b>Q2 2026</b><span>Potential proposal / Tech Sovereignty Package watchpoint.</span></div>
+      <div class="node"><b>Text Pending</b><span>Do not fabricate legal obligations before publication.</span></div>
+    </section>
+
+    <h2 class="section-title">Sample Slide Composition</h2>
+    <section class="sample-slide">
+      <div>
+        <h2>支持 risk-based digital sovereignty；反对 nationality-based exclusion</h2>
+        <p>主权应被定义为可验证控制、运营韧性和退出能力，而不是服务商国籍或数据驻留的单一判断。</p>
+        <div class="chips">
+          <span class="chip">Official fact</span>
+          <span class="chip">Risk-based</span>
+          <span class="chip red">Correction</span>
+        </div>
+      </div>
+      <div class="slide-card">
+        <h3>Better framing</h3>
+        <ul>
+          <li>Control over slogans</li>
+          <li>Data residency is necessary but insufficient</li>
+          <li>Sovereignty without portability is another lock-in</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+

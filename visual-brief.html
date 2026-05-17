@@ -1,0 +1,519 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CADA Stage 2 Visual Brief</title>
+  <style>
+    :root {
+      --policy-blue: #1A5798;
+      --sky-page: #85BAFA;
+      --pale-card: #B6D6FC;
+      --signal-red: #ED4126;
+      --clear-cyan: #51B7F9;
+      --heading: #000000;
+      --body: #384653;
+      --white: #ffffff;
+      --line: rgba(26, 87, 152, 0.22);
+      --shadow: 0 18px 45px rgba(14, 55, 98, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--body);
+      background: linear-gradient(180deg, #d9ecff 0%, var(--sky-page) 48%, #d7ebff 100%);
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 42px 28px 72px;
+    }
+
+    header {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-left: 8px solid var(--policy-blue);
+      border-radius: 8px;
+      padding: 30px 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .eyebrow {
+      margin: 0 0 10px;
+      color: var(--policy-blue);
+      font-size: 13px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0;
+    }
+
+    h1, h2, h3 {
+      color: var(--heading);
+      margin: 0;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.15;
+      max-width: 920px;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 16px 0 0;
+      font-size: 17px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .chip,
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      padding: 5px 12px;
+      border: 1px solid var(--line);
+      background: #eef7ff;
+      color: var(--policy-blue);
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tag.red {
+      color: var(--signal-red);
+      border-color: rgba(237, 65, 38, 0.28);
+      background: #fff1ee;
+    }
+
+    section {
+      margin-top: 26px;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      box-shadow: 0 10px 28px rgba(14, 55, 98, 0.08);
+    }
+
+    .grid {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .grid.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .kpi {
+      min-height: 150px;
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 18px;
+    }
+
+    .kpi strong {
+      display: block;
+      color: var(--policy-blue);
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .arc {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .arc div {
+      min-height: 70px;
+      background: var(--pale-card);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 12px;
+      color: #123f6f;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+    }
+
+    .slides {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 18px;
+    }
+
+    .slide {
+      background: var(--white);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      min-height: 360px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .slide::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 7px;
+      background: var(--policy-blue);
+    }
+
+    .slide .num {
+      color: var(--policy-blue);
+      font-weight: 900;
+      font-size: 13px;
+      margin-top: 4px;
+    }
+
+    .slide h3 {
+      font-size: 21px;
+      line-height: 1.25;
+      margin-top: 6px;
+    }
+
+    .message {
+      margin: 12px 0;
+      color: #223647;
+      font-weight: 700;
+    }
+
+    .mini {
+      font-size: 14px;
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .mini li {
+      margin: 5px 0;
+    }
+
+    .visual {
+      margin-top: 12px;
+      background: #eef7ff;
+      border: 1px dashed rgba(26, 87, 152, 0.35);
+      border-radius: 8px;
+      padding: 11px;
+      font-size: 13px;
+      color: #184d83;
+    }
+
+    .decision {
+      margin-top: 12px;
+      border-left: 4px solid var(--signal-red);
+      padding: 8px 10px;
+      background: #fff5f2;
+      color: #793326;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      background: var(--white);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 12px;
+      text-align: left;
+      vertical-align: top;
+      font-size: 14px;
+    }
+
+    th {
+      background: var(--policy-blue);
+      color: var(--white);
+    }
+
+    footer {
+      margin-top: 30px;
+      color: #234967;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      main {
+        padding: 24px 16px 42px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      .grid.two,
+      .grid.three,
+      .slides,
+      .arc {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">EXP-007 · Stage 2 Visual Brief</p>
+      <h1>CADA 与欧洲数字主权：把主权口号转成可验证控制</h1>
+      <p class="subtitle">本 brief 将 11 页 deck-outline 转成可扫读的 production preview，用于确认 narrative、证据标签、页面功能和后续 visual motherboard 方向。</p>
+      <div class="chips">
+        <span class="chip">design.md approved direction</span>
+        <span class="chip">11 slides</span>
+        <span class="chip">Huawei Light Blue</span>
+        <span class="chip">Risk-based sovereignty</span>
+        <span class="chip">Editable PPTX later</span>
+      </div>
+    </header>
+
+    <section class="grid three">
+      <div class="kpi">
+        <strong>Audience</strong>
+        Sean / leadership / cybersecurity and public affairs decision makers
+      </div>
+      <div class="kpi">
+        <strong>Objective</strong>
+        将 CADA 政策议题转化为可防御的 cybersecurity external communication narrative。
+      </div>
+      <div class="kpi">
+        <strong>Stage Gate</strong>
+        确认 `deck-outline.md` 后进入 Stage 3 visual motherboard。
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>叙事主线</h2>
+      <div class="arc" aria-label="Narrative arc">
+        <div>立场定调</div>
+        <div>状态校准</div>
+        <div>政策架构</div>
+        <div>控制矩阵</div>
+        <div>48 小时响应</div>
+      </div>
+    </section>
+
+    <section class="grid two">
+      <div class="panel">
+        <h2>核心信息</h2>
+        <p><strong>中心思想：</strong>支持 risk-based digital sovereignty for highly critical use cases，但必须落到 measurable security controls，而不是 nationality-based exclusion。</p>
+        <p><strong>证据边界：</strong>CADA proposal text 尚未公开；official facts、media reports、stakeholder advocacy、provider statements、inference 和 open questions 必须分开。</p>
+      </div>
+      <div class="panel">
+        <h2>Review Questions</h2>
+        <ul class="mini">
+          <li>是否保留 11 页结构，还是压缩成 8-9 页 leadership version？</li>
+          <li>Slide 8 的四句 narrative pillars 是否可作为 approved wording baseline？</li>
+          <li>Slide 9 的 control matrix 是否要扩展成 appendix / workbook？</li>
+          <li>Stage 3 是否先做 3 页 sample，还是直接 11 页全量？</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Slide-by-Slide Preview</h2>
+      <div class="slides">
+        <article class="slide">
+          <div class="num">Slide 1</div>
+          <h3>主权不是口号，而是可验证控制</h3>
+          <p class="message">CADA 的沟通重点不是“支持或反对主权”，而是把主权转成可验证控制。</p>
+          <span class="tag">Official fact</span> <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>CADA 是 cloud / AI infrastructure、procurement、secure cloud capacity 的组合议题。</li>
+            <li>Cybersecurity narrative 应聚焦 control、resilience、portability。</li>
+          </ul>
+          <div class="visual">Visual: central deep-blue title band + Control / Resilience / Portability chips.</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 2</div>
+          <h3>支持 risk-based sovereignty，反对 nationality-based exclusion</h3>
+          <p class="message">支持 capacity-building、controllability、resilience、portability；纠正 data residency absolutism。</p>
+          <span class="tag">Official fact</span> <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>支持：operational autonomy、resilience、portability。</li>
+            <li>反对：using cybersecurity as a shortcut for blanket exclusion。</li>
+          </ul>
+          <div class="visual">Visual: Support vs Correct / Oppose executive contrast.</div>
+          <div class="decision">Decision: 是否将 risk-based digital sovereignty 作为对外主线？</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 3</div>
+          <h3>CADA 仍是 Announced，不是已发布法律文本</h3>
+          <p class="message">正式文本未公开前，communication red line 是不要虚构 legal obligations。</p>
+          <span class="tag">Official fact</span> <span class="tag red">Open question</span>
+          <ul class="mini">
+            <li>EP Legislative Train: Announced / Legislative / Q2 2026。</li>
+            <li>2026-05-27 Tech Sovereignty Package 可能是议程点。</li>
+          </ul>
+          <div class="visual">Visual: timeline with Proposal text pending callout.</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 4</div>
+          <h3>CADA 是基础设施、采购、能源与安全容量的组合政策</h3>
+          <p class="message">CADA 同时覆盖 data centre capacity、permitting、energy、procurement 和 secure cloud capacity。</p>
+          <span class="tag">Official fact</span>
+          <ul class="mini">
+            <li>Supply, Permitting, Energy, Demand, Security。</li>
+            <li>不是单一 cloud ban 或 certification scheme。</li>
+          </ul>
+          <div class="visual">Visual: five-module policy architecture around CADA hub.</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 5</div>
+          <h3>可支持的主权，是高关键场景的控制权</h3>
+          <p class="message">真正问题是谁能访问、谁能运维、谁掌握密钥、能否审计、能否退出。</p>
+          <span class="tag">Official context</span> <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>Control: keys, privileged access, operations。</li>
+            <li>Portability: switching, interoperability, exit rights。</li>
+          </ul>
+          <div class="visual">Visual: four-quadrant control model.</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 6</div>
+          <h3>三个 shortcut 会削弱叙事可信度</h3>
+          <p class="message">Data residency、European ownership、certification 都重要，但都不是完整答案。</p>
+          <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>Data residency is necessary but insufficient。</li>
+            <li>Ownership is a risk factor, not proof of security maturity。</li>
+          </ul>
+          <div class="visual">Visual: red warning cards + blue better-framing ladder.</div>
+          <div class="decision">Decision: 是否作为 external Q&A 固定纠偏语言？</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 7</div>
+          <h3>Stakeholder 都在说 sovereignty，但目标不同</h3>
+          <p class="message">不能把 stakeholder advocacy 直接当政策事实；必须标注 evidence type。</p>
+          <span class="tag">Mixed evidence</span>
+          <ul class="mini">
+            <li>Commission: capacity / procurement / secure cloud。</li>
+            <li>CISPE / EuroStack: control / procurement share。</li>
+            <li>AWS / Microsoft: sovereign cloud product response。</li>
+          </ul>
+          <div class="visual">Visual: CADA center + five stakeholder bubbles.</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 8</div>
+          <h3>外部叙事应是 control-based、portable-by-design</h3>
+          <p class="message">四句 narrative pillars 可直接转成 talking points、customer briefing 或 media Q&A。</p>
+          <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>Control must be measurable: access, keys, audit, response, exit。</li>
+            <li>Sovereignty without portability is another lock-in。</li>
+          </ul>
+          <div class="visual">Visual: four narrative pillar cards.</div>
+          <div class="decision">Decision: 是否批准四句 wording baseline？</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 9</div>
+          <h3>Sovereign Cloud Control Matrix 是落地工具</h3>
+          <p class="message">用 control matrix 替代口号，才能进入采购、审计和客户行动。</p>
+          <span class="tag">Official context</span> <span class="tag">Inference</span>
+          <ul class="mini">
+            <li>Identity & Access, Crypto & Data, Operations。</li>
+            <li>Supply Chain, Exit。</li>
+          </ul>
+          <div class="visual">Visual: domain × evidence required × criticality implication matrix.</div>
+          <div class="decision">Decision: 是否作为后续 briefing 核心工具？</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 10</div>
+          <h3>正式文本发布后，48 小时响应能力更关键</h3>
+          <p class="message">现在要准备的是 response pack，而不是抢跑法律结论。</p>
+          <span class="tag">Official timeline</span> <span class="tag">Recommendation</span>
+          <ul class="mini">
+            <li>Monitor → Analyze → Map Controls → Communicate → Advise。</li>
+            <li>输出 status check、scope matrix、Q&A、customer action list。</li>
+          </ul>
+          <div class="visual">Visual: five-step response roadmap.</div>
+          <div class="decision">Decision: 是否启动 owner assignment？</div>
+        </article>
+
+        <article class="slide">
+          <div class="num">Slide 11</div>
+          <h3>不预判条文；把不确定性管理成 watchlist</h3>
+          <p class="message">可信度来自区分 official facts、media claims、advocacy、provider statements、inference 和 open questions。</p>
+          <span class="tag red">Open question</span>
+          <ul class="mini">
+            <li>是否如期发布正式文本？</li>
+            <li>采购标准是 risk/control-based 还是 origin/ownership-based？</li>
+            <li>EUCS 是否重新引入 sovereignty / jurisdiction requirements？</li>
+          </ul>
+          <div class="visual">Visual: watchlist table with status tags.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Stage 3 Candidate Samples</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Priority</th>
+            <th>Slide</th>
+            <th>Why first</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>P0</td>
+            <td>Slide 2</td>
+            <td>Defines the executive thesis and communication boundary.</td>
+          </tr>
+          <tr>
+            <td>P0</td>
+            <td>Slide 4</td>
+            <td>Tests whether the design system can render policy architecture clearly.</td>
+          </tr>
+          <tr>
+            <td>P0</td>
+            <td>Slide 9</td>
+            <td>Tests matrix readability and control-domain visual grammar.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer>
+      Generated for <code>40_runs/20260517_exp-007-cada</code>. Source of truth: <code>output/deck-outline.md</code>. Design system: <code>output/design.md</code>.
+    </footer>
+  </main>
+</body>
+</html>
